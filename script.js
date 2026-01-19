@@ -1,24 +1,37 @@
-document.addEventListener("DOMContentLoaded", function () {
-    var modal = document.getElementById("aboutModal");
-    var openModalBtn = document.getElementById("open-modal");
-    var closeModalBtn = document.querySelector(".close");
+/*about section tabs*/
+// Counter animation (Intersection Observer)
+const counters = document.querySelectorAll('.counter');
 
-    openModalBtn.addEventListener("click", function (event) {
-        event.preventDefault();
-        modal.style.display = "flex"; // Show modal
-    });
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
 
-    closeModalBtn.addEventListener("click", function () {
-        modal.style.display = "none"; // Hide modal
-    });
+        const counter = entry.target;
+        const target = parseFloat(counter.dataset.target);
+        let current = 0;
+        const increment = target / 120;
 
-    // Close modal if user clicks outside the content box
-    window.addEventListener("click", function (event) {
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
+        const update = () => {
+            current += increment;
+            if (current < target) {
+                counter.textContent = target % 1 !== 0
+                    ? current.toFixed(2)
+                    : Math.floor(current);
+                requestAnimationFrame(update);
+            } else {
+                counter.textContent = target % 1 !== 0
+                    ? target.toFixed(2)
+                    : target;
+            }
+        };
+
+        update();
+        observer.unobserve(counter);
     });
-});
+}, { threshold: 0.6 });
+
+counters.forEach(counter => observer.observe(counter));
+
 
 /*Responsive design */
 const menuIcon = document.querySelector("#menu-icon");
@@ -32,7 +45,7 @@ menuIcon.addEventListener("click", () => {
 // home section
 
 const typed = new Typed('.multiple-text', {
-    strings: ['Third Year CSE Student', 'Software Engineering Enthusiast', 'Problem Solver'],
+    strings: ['Final Year CSE Student', 'SWE Enthusiast', 'Problem Solver'],
     typeSpeed: 70,
     backSpeed: 70,
     backDelay: 1200,
