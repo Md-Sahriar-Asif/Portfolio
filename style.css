@@ -173,7 +173,7 @@ span{
 
 .btn{
     display: inline-block;
-    padding: 1rem 2.8rem;
+    padding: 1rem 1.8rem;
     background: var(--main-color);
     border-radius: 4rem;
     box-shadow: none;
@@ -210,7 +210,6 @@ span{
     z-index: 1;
 }
 
-/* Intro */
 .about-intro {
     max-width: 850px;
     margin: 0 auto 6rem;
@@ -220,17 +219,15 @@ span{
     color: var(--text-color);
 }
 
-/* Metrics Grid */
 .about-metrics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 3rem;
 }
 
-/* Metric Card */
 .metric-card {
     background: var(--bg-color);
-    padding: 3.2rem 2.6rem;
+    padding: 3.2rem 2rem;
     border-radius: 2rem;
     border: 2px solid rgba(0, 127, 115, 0.25);
     position: relative;
@@ -243,7 +240,6 @@ span{
     box-shadow: 0 25px 50px rgba(0, 127, 115, 0.25);
 }
 
-/* Icon */
 .metric-icon {
     width: 60px;
     height: 60px;
@@ -257,27 +253,23 @@ span{
     color: #fff;
 }
 
-/* Numbers */
 .metric-card h3 {
     font-size: 4rem;
     color: var(--main-color);
     font-weight: 700;
 }
 
-/* Title */
 .metric-card h4 {
     font-size: 1.9rem;
     margin: 1rem 0;
 }
 
-/* Description */
 .metric-card p {
     font-size: 1.5rem;
     line-height: 1.6;
     color: #333;
 }
 
-/* Tags */
 .metric-tags {
     display: flex;
     flex-wrap: wrap;
@@ -294,7 +286,6 @@ span{
     font-weight: 500;
 }
 
-/* Glow line */
 .glow-line {
     position: absolute;
     bottom: 0;
@@ -310,7 +301,13 @@ span{
     width: 100%;
 }
 
-/* Responsive */
+@media (min-width: 1200px) {
+    .about-metrics {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
 @media (max-width: 768px) {
     .about {
         padding: 7rem 6% 5rem;
@@ -565,13 +562,14 @@ span{
 }
 
 .contact h2{
-    margin-bottom: 3rem;
-    color: var(--text-color);
+    text-align: center;
+    margin-bottom: 5rem;
+    font-size: 6rem;
 }
 
 .contact .btn{
     display: inline-block;
-    padding: 1rem 2.8rem;
+    padding: 1rem 1.6rem;
     background: var(--main-color);
     border-radius: 4rem;
     box-shadow: none;
