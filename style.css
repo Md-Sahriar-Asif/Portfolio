@@ -429,61 +429,293 @@ span{
 }
 
 /* Skills section */
+
 .skills {
-    padding: 100px 15px;
+    padding: 10rem 9%;
     background: var(--snd-bg-color);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.skills::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 127, 115, 0.1), transparent);
+    border-radius: 50%;
+    top: 10%;
+    right: 5%;
+    animation: pulse 8s ease-in-out infinite;
+}
+
+.skills::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0, 127, 115, 0.08), transparent);
+    border-radius: 50%;
+    bottom: 10%;
+    left: 5%;
+    animation: pulse 10s ease-in-out infinite;
+    animation-delay: 2s;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+.skills-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
 }
 
 .skills h2 {
     text-align: center;
-    margin-bottom: 5rem;
     font-size: 6rem;
+    margin-bottom: 6rem;
+    color: black;
+    opacity: 0;
+    animation: fadeInDown 0.8s ease forwards;
 }
 
-.skills-container {
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 80px;
-    max-width: 800px;
-    margin: 0 auto;
+    gap: 4rem;
 }
 
-.skill {
-    background: linear-gradient(135deg, #6e8efb, #a777e3);
-    color: white;
-    padding: 12px;
-    font-size: 1.4em;
-    font-weight: bold;
-    text-align: center;
-    border-radius: 20px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    width: 180px;
+.skill-category {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.skill-category:nth-child(1) { animation-delay: 0.1s; }
+.skill-category:nth-child(2) { animation-delay: 0.2s; }
+.skill-category:nth-child(3) { animation-delay: 0.3s; }
+.skill-category:nth-child(4) { animation-delay: 0.4s; }
+.skill-category:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.category-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--main-color), #00a89a);
+    border-radius: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: 0 5px 15px rgba(0, 127, 115, 0.3);
+}
+
+.category-header h3 {
+    font-size: 2.4rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.skill-item {
+    background: var(--bg-color);
+    padding: 1.8rem 3rem;
+    border-radius: 1.5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-color);
+    border: 2px solid var(--main-color);
     position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 127, 115, 0.1);
 }
 
-/* Hover effect */
-.skill:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px var(--main-color);
-}
-
-/* Progress bar container */
-.progress-bar {
+.skill-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
     width: 100%;
-    height: 5px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    margin-top: 10px;
-    position: relative;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 127, 115, 0.2), transparent);
+    transition: left 0.5s ease;
 }
 
-/* Progress indicator */
-.progress {
-    height: 5px;
-    border-radius: 10px;
+.skill-item:hover::before {
+    left: 100%;
+}
+
+.skill-item::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
     background: var(--main-color);
-    transition: width 0.5s ease-in-out;
+    transition: width 0.3s ease;
+}
+
+.skill-item:hover::after {
+    width: 100%;
+}
+
+.skill-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 127, 115, 0.25);
+    background: linear-gradient(135deg, var(--bg-color), rgba(213, 253, 249, 0.5));
+}
+
+.skill-item:active {
+    transform: translateY(-5px);
+}
+
+/* Animated background circles */
+.bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 127, 115, 0.1);
+    animation: float-rotate 20s infinite linear;
+    pointer-events: none;
+}
+
+.bg-circle:nth-child(1) {
+    width: 100px;
+    height: 100px;
+    top: 20%;
+    left: 10%;
+    animation-duration: 25s;
+}
+
+.bg-circle:nth-child(2) {
+    width: 150px;
+    height: 150px;
+    top: 60%;
+    right: 15%;
+    animation-duration: 30s;
+    animation-delay: -5s;
+}
+
+.bg-circle:nth-child(3) {
+    width: 80px;
+    height: 80px;
+    bottom: 20%;
+    left: 20%;
+    animation-duration: 20s;
+    animation-delay: -10s;
+}
+
+@keyframes float-rotate {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(20px, -20px) rotate(90deg);
+    }
+    50% {
+        transform: translate(0, -40px) rotate(180deg);
+    }
+    75% {
+        transform: translate(-20px, -20px) rotate(270deg);
+    }
+    100% {
+        transform: translate(0, 0) rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .skills {
+        padding: 6rem 5%;
+    }
+
+    .skills h2 {
+        font-size: 4.5rem;
+        margin-bottom: 4rem;
+    }
+
+    .category-header h3 {
+        font-size: 2rem;
+    }
+
+    .category-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 2.2rem;
+    }
+
+    .skill-item {
+        padding: 1.5rem 2.5rem;
+        font-size: 1.5rem;
+    }
+
+    .skills-grid {
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .skills h2 {
+        font-size: 3.5rem;
+    }
+
+    .category-header h3 {
+        font-size: 1.8rem;
+    }
+
+    .category-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 2rem;
+    }
+
+    .skill-item {
+        padding: 1.3rem 2rem;
+        font-size: 1.4rem;
+    }
 }
 
 /* Projects section */
