@@ -9,7 +9,24 @@
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 
+
 <body>
+
+    <!-- Metric Popup Modal -->
+    <div class="metric-modal-overlay" id="metricModal">
+        <div class="metric-modal">
+            <span class="metric-close">&times;</span>
+
+            <img src="images/ancient_sa.png" alt="My Coding Journey">
+
+            <h2>My Real Coding Journey</h2>
+            <p>
+                "I started coding back when my workspace looked more like a cave than a tech lab.
+                Since then, I’ve evolved with modern tools, multiple languages, and real-world
+                software projects — proving that good logic survives every era."
+            </p>
+        </div>
+    </div>
 
     <!--Header section-->
     <header class="header">
@@ -60,13 +77,13 @@
         <div class="about-container">
 
             <!-- Section Heading (aligned with others) -->
-            <h2 class="heading">About Me</h2>
+            <h2>About Me</h2>
 
             <!-- Intro -->
             <p class="about-intro">
                 Final-year Computer Science & Engineering student focused on
                 software engineering, problem-solving, and building scalable,
-                real-world applications.
+                real-world applications. Currently I am also engaged in research work.
             </p>
 
             <!-- Metrics Grid -->
@@ -102,7 +119,7 @@
 
                 <div class="metric-card">
                     <div class="metric-icon">⚡</div>
-                    <h3><span class="counter" data-target="3">0</span>+</h3>
+                    <h3><span class="counter clickable" data-target="3">0</span>+</h3>
                     <h4>Years of Coding</h4>
                     <p>Hands-on experience across multiple programming languages.</p>
                     <div class="metric-tags">
@@ -254,17 +271,138 @@
                     </div>
                 </div>
 
+                <div class="skill-category">
+                    <div class="category-header">
+                        <div class="category-icon">🧠</div>
+                        <h3>AI & ML</h3>
+                    </div>
+                    <div class="skills-list">
+                        <div class="skill-item">Machine Learning</div>
+                        <div class="skill-item">Deep Learning</div>
+                        <div class="skill-item">Federated Learning</div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
 
     <!--Projects section-->
-    <section id="projects" class="projects">
-        <h2>Projects</h2>
+    <section class="projects" id="projects">
+        <div class="projects-container">
+            <h2>Projects</h2>
 
-        <h2>Under construction</h2>
+            <div class="carousel-wrapper">
+                <button class="carousel-btn prev" aria-label="Previous project">❮</button>
+                <button class="carousel-btn next" aria-label="Next project">❯</button>
+
+                <div class="carousel-container">
+                    <div class="carousel-track">
+                        <!-- Project 1 -->
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="images/asl.png" alt="Online Judge Platform">
+                            </div>
+                            <div class="project-content">
+                                <span class="project-category">Web Application</span>
+                                <h3 class="project-title">Online Judge Platform</h3>
+                                <p class="project-description">
+                                    ASLoj is a competitive programming platform for students to solve problems, participate in contests, and improve coding skills.
+                                    It supports secure submissions, automated judging, and contest management.
+                                </p>
+                                <div class="project-tech">
+                                    <span class="tech-tag">Django</span>
+                                    <span class="tech-tag">HTML</span>
+                                    <span class="tech-tag">CSS</span>
+                                    <span class="tech-tag">Selenium</span>
+                                    <span class="tech-tag">PostgreSQL</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="https://uap-asloj.onrender.com" class="project-link" target="_blank">
+                                        <span>Live Demo</span>
+                                        <span>→</span>
+                                    </a>
+                                    <a href="https://github.com/lubabahasan/ASLoj" class="project-link secondary" target="_blank">
+                                        <span>GitHub</span>
+                                        <span>⭐</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="images/devdrive.png" alt="DevDrive Blogging Platform">
+                            </div>
+                            <div class="project-content">
+                                <span class="project-category">Web Application</span>
+                                <h3 class="project-title">DevDrive - A blogging platform</h3>
+                                <p class="project-description">
+                                    DevDrive is a blogging platform for developers to share knowledge, experiences, and learning journeys.
+                                    It helps developers learn from each other through technical posts and real-world insights.
+                                </p>
+                                <div class="project-tech">
+                                    <span class="tech-tag">Django</span>
+                                    <span class="tech-tag">HTML</span>
+                                    <span class="tech-tag">CSS</span>
+                                    <span class="tech-tag">Bootstrap</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="https://devdrive-3xra.onrender.com" class="project-link" target="_blank">
+                                        <span>Live Demo</span>
+                                        <span>→</span>
+                                    </a>
+                                    <a href="https://github.com/Md-Sahriar-Asif/DevDrive" class="project-link secondary" target="_blank">
+                                        <span>GitHub</span>
+                                        <span>⭐</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Project 3 -->
+                        <div class="project-card">
+                            <div class="project-image">
+                                <img src="images/currency.jpg" alt="Currency Converter">
+                            </div>
+                            <div class="project-content">
+                                <span class="project-category">Web Application</span>
+                                <h3 class="project-title">Currency Converter</h3>
+                                <p class="project-description">
+                                    A currency converter application that allows users to quickly convert values between different currencies using real-time exchange rates.
+                                    It provides a simple and accurate way to track and compare global currency values.
+                                </p>
+                                <div class="project-tech">
+                                    <span class="tech-tag">HTML</span>
+                                    <span class="tech-tag">CSS</span>
+                                    <span class="tech-tag">JavaScript</span>
+                                    <span class="tech-tag">API</span>
+                                </div>
+                                <div class="project-links">
+                                    <a href="https://md-sahriar-asif.github.io/Currency-converter/" class="project-link" target="_blank">
+                                        <span>Live Demo</span>
+                                        <span>→</span>
+                                    </a>
+                                    <a href="https://github.com/Md-Sahriar-Asif/Currency-converter" class="project-link secondary" target="_blank">
+                                        <span>GitHub</span>
+                                        <span>⭐</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-indicators"></div>
+                <div class="project-counter">
+                    <span class="current-project">1</span> / <span class="total-projects">3</span>
+                </div>
+            </div>
+        </div>
     </section>
+    
 
     <!--contact section-->
 
@@ -289,7 +427,7 @@
     <!-- Footer section code -->
     <footer class="footer">
         <div class="social">
-            <a href="https://www.linkedin.com/in/s-a-reeman/" target="_blank"><i class='bx bxl-linkedin'></i></a>
+            <a href="https://www.linkedin.com/in/md-sahriar-asif/" target="_blank"><i class='bx bxl-linkedin'></i></a>
             <a href="https://github.com/Md-Sahriar-Asif" target="_blank"><i class='bx bxl-github'></i></a>
             <a href="https://x.com/SAReeman4" target="_blank"><i class='bx bxl-twitter'></i></a>
             <a href="https://www.facebook.com/share/1UZxY2yaL5/" target="_blank"><i class='bx bxl-facebook'></i></a>
@@ -297,14 +435,6 @@
         <p class="copyright">
             &copy; Md Sahriar Asif - All Rights Reserved
         </p>
-        <!-- <div class="friends">
-            <p>Visit my friends' portfolio also: </p>
-            <a href="https://22201112.github.io/Portfolio/index.html" target="_blank">Afsana jaman || </a>
-            <a href="https://nayeem131136.github.io/portfolio/?fbclid=IwZXh0bgNhZW0CMTEAAR2nXwX2FU855onsqvg43jqBs2od1i0Qid6OugdKdpi36vFLd1soaaRGsZE_aem_jeDn_aBH176P4l7rvKRi9g#about" target="_blank">Nayem || </a>
-            <a href="https://lubabahasan.github.io/#projects" target="_blank">Lubaba || </a>
-            <a href="https://tasnim3322abrar.github.io/sajin-portfolioi/" target="_blank">Sajin</a>
-        </div> -->
-        
     </footer>
 
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>

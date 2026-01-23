@@ -32,6 +32,28 @@ const observer = new IntersectionObserver(entries => {
 
 counters.forEach(counter => observer.observe(counter));
 
+// pop-up about
+const clickableCounter = document.querySelector('.counter.clickable');
+const modal = document.getElementById('metricModal');
+const closeBtn = document.querySelector('.metric-close');
+
+if (clickableCounter) {
+    clickableCounter.addEventListener('click', () => {
+        modal.style.display = 'flex';
+    });
+}
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+
+
 
 /*Responsive design */
 const menuIcon = document.querySelector("#menu-icon");
@@ -113,5 +135,105 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+
+// projects section
+
+const track = document.querySelector('.carousel-track');
+const slides = Array.from(track.children);
+const nextBtn = document.querySelector('.carousel-btn.next');
+const prevBtn = document.querySelector('.carousel-btn.prev');
+const indicatorsContainer = document.querySelector('.carousel-indicators');
+const currentProjectSpan = document.querySelector('.current-project');
+const totalProjectsSpan = document.querySelector('.total-projects');
+
+let currentIndex = 0;
+
+// Create indicators
+slides.forEach((_, index) => {
+    const indicator = document.createElement('div');
+    indicator.classList.add('indicator');
+    if (index === 0) indicator.classList.add('active');
+    indicator.addEventListener('click', () => goToSlide(index));
+    indicatorsContainer.appendChild(indicator);
+});
+
+const indicators = Array.from(indicatorsContainer.children);
+
+// Update total projects
+totalProjectsSpan.textContent = slides.length;
+
+function updateCarousel() {
+    const slideWidth = slides[0].getBoundingClientRect().width;
+    track.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+    
+    // Update indicators
+    indicators.forEach((indicator, index) => {
+        indicator.classList.toggle('active', index === currentIndex);
+    });
+
+    // Update counter
+    currentProjectSpan.textContent = currentIndex + 1;
+
+    // Update button states
+    prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+    prevBtn.style.cursor = currentIndex === 0 ? 'not-allowed' : 'pointer';
+    nextBtn.style.opacity = currentIndex === slides.length - 1 ? '0.5' : '1';
+    nextBtn.style.cursor = currentIndex === slides.length - 1 ? 'not-allowed' : 'pointer';
+}
+
+function goToSlide(index) {
+    if (index < 0 || index >= slides.length) return;
+    currentIndex = index;
+    updateCarousel();
+}
+
+nextBtn.addEventListener('click', () => {
+    if (currentIndex < slides.length - 1) {
+        goToSlide(currentIndex + 1);
+    }
+});
+
+prevBtn.addEventListener('click', () => {
+    if (currentIndex > 0) {
+        goToSlide(currentIndex - 1);
+    }
+});
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+        prevBtn.click();
+    } else if (e.key === 'ArrowRight') {
+        nextBtn.click();
+    }
+});
+
+// Touch/Swipe support
+let touchStartX = 0;
+let touchEndX = 0;
+
+track.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+});
+
+track.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+});
+
+function handleSwipe() {
+    if (touchStartX - touchEndX > 50) {
+        nextBtn.click();
+    }
+    if (touchEndX - touchStartX > 50) {
+        prevBtn.click();
+    }
+}
+
+// Update on window resize
+window.addEventListener('resize', updateCarousel);
+
+// Initialize
+updateCarousel();
 
 
