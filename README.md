@@ -11,7 +11,7 @@ You can view my portfolio live at: [[GitHub Pages / Custom Domain](#)](https://m
 - **Smooth Navigation:** Easy-to-access sections with a responsive navbar.
 - **Home Section:** Introduction and social media links.
 - **About Section:** Brief description of my background, expertise, and goals.
-- **Education Section:** Details about my academic journey (CGPA: 3.95 till the 4th semester).
+- **Education Section:** Details about my academic journey.
 - **Skills Section:** A visual representation of my technical skills.
 - **Projects Section:** List of projects with GitHub links.
 - **Contact Section:** A contact form for direct communication.
@@ -38,7 +38,7 @@ You can view my portfolio live at: [[GitHub Pages / Custom Domain](#)](https://m
 
 ## 📬 Contact
 
-- **LinkedIn:** [Md Sahriar Asif](https://www.linkedin.com/in/s-a-reeman/)
+- **LinkedIn:** [Md Sahriar Asif](https://www.linkedin.com/in/md-sahriar-asif/)
 - **GitHub:** [Md-Sahriar-Asif](https://github.com/Md-Sahriar-Asif)
 - **Twitter (X):** [@SAReeman4](https://x.com/SAReeman4)
 - **Email:** [mdsahriar.asif@gmail.com](mailto\:mdsahriar.asif@gmail.com)
